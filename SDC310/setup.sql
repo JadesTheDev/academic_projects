@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS sdc310_wk3pa;
+USE sdc310_wk3pa;
+CREATE TABLE IF NOT EXISTS personal_info (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) NOT NULL,
+ dob DATE NOT NULL,
+ favorite_color VARCHAR(100) NOT NULL,
+ favorite_place VARCHAR(150) NOT NULL,
+ nickname VARCHAR(100) NOT NULL
+);
+GRANT SELECT, INSERT, UPDATE, DELETE ON sdc310_wk3pa.* TO 'ecpi_user'@'localhost';
