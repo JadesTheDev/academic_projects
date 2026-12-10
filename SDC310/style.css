@@ -1,0 +1,9 @@
+body { font-family: 'Times New Roman', serif; margin: 12px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #555; padding: 12px; text-align: center; }
+th { background: skyblue; }
+tbody tr:nth-child(even) { background: #d3d3d3; }
+.entry label { font-weight: bold; }
+.entry p { margin: 10px 0; }
+.success { color: #176b29; }
+.error { color: #a00000; }
