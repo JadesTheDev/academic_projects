@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+
+// SDC360 Assignment 1.3 requires the Express server to use port 3003.
+const app = require('../app');
+
+const portArgumentIndex = process.argv.indexOf('--port');
+const requestedPort = portArgumentIndex >= 0 ? process.argv[portArgumentIndex + 1] : null;
+const port = normalizePort(requestedPort || process.env.PORT || '3003');
+app.set('port', port);
+
+const server = app.listen(port, () => {
+  console.log(`Just Another Wordle is running at http://localhost:${port}`);
+});
+
+server.on('error', (error) => {
+  if (error.syscall !== 'listen') throw error;
+  const bind = typeof port === 'string' ? `Pipe ${port}` : `Port ${port}`;
+  if (error.code === 'EACCES') {
+    console.error(`${bind} requires elevated privileges`);
+    process.exit(1);
+  }
+  if (error.code === 'EADDRINUSE') {
+    console.error(`${bind} is already in use`);
+    process.exit(1);
+  }
+  throw error;
+});
+
+function normalizePort(value) {
+  const parsed = parseInt(value, 10);
+  if (Number.isNaN(parsed)) return value;
+  if (parsed >= 0) return parsed;
+  return false;
+}

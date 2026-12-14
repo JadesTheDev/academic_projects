@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An Express and EJS edition of Just Another Wordle by <%= studentName %>.">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/stylesheets/globals.css">
+  <link rel="stylesheet" href="/stylesheets/layout-v3.css">
+  <link rel="stylesheet" href="/stylesheets/classic-v4.css">
+  <link rel="stylesheet" href="/stylesheets/patches.css">
+  <link rel="stylesheet" href="/stylesheets/tips.css">
+  <link rel="stylesheet" href="/stylesheets/assignment.css">
+  <script src="/javascripts/game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <section class="game-card">
+      <header>
+        <button class="icon-btn" id="menu-button" aria-label="Choose word length">☰</button>
+        <div class="brand">
+          <span class="brand-line">Just Another</span>
+          <span class="wordle-line">Wordle</span>
+        </div>
+        <button class="icon-btn" id="info-button" aria-label="Show assignment information">ⓘ</button>
+      </header>
+
+      <div class="chooser" id="chooser" hidden>
+        <div>
+          <label>Word length</label>
+          <div class="segmented" id="length-buttons">
+            <button class="active" data-length="5">5</button>
+            <button data-length="6">6</button>
+            <button data-length="7">7</button>
+          </div>
+        </div>
+        <button class="settings-entry" id="new-game-button">↻ New puzzle</button>
+      </div>
+
+      <div class="puzzle-meta">
+        <div><span>✦</span><strong id="mode-label">Classic · 5 letters</strong></div>
+        <button id="date-label" type="button"></button>
+      </div>
+
+      <div class="board" id="board" style="--cols: 5" aria-label="Word puzzle board"></div>
+      <div class="message" id="message" aria-live="polite">&nbsp;</div>
+      <div class="keyboard" id="keyboard" aria-label="On-screen keyboard"></div>
+
+      <footer>
+        <span>🔥 Daily puzzle</span>
+        <span class="student-credit">Built by <strong><%= studentName %></strong></span>
+        <button id="help-button" type="button">? How to play</button>
+      </footer>
+    </section>
+
+    <section class="assignment-panel" id="assignment-panel" hidden>
+      <button class="close-panel" id="close-info" aria-label="Close">×</button>
+      <p class="eyebrow">SDC360 · Assignment 1.3</p>
+      <h2><%= studentName %></h2>
+      <p>This game was adapted into a Node.js, Express, and EJS application.</p>
+      <h3>Favorite places</h3>
+      <ul>
+        <% favoritePlaces.forEach(function(place) { %>
+          <li><%= place %></li>
+        <% }); %>
+      </ul>
+    </section>
+
+    <section class="assignment-panel" id="help-panel" hidden>
+      <button class="close-panel" id="close-help" aria-label="Close">×</button>
+      <p class="eyebrow">Six guesses. No drama.</p>
+      <h2>How to play</h2>
+      <p>Guess the word in six tries. Green means the correct letter and location, purple means the letter belongs elsewhere, and dark means the letter is absent.</p>
+    </section>
+  </main>
+</body>
+</html>
