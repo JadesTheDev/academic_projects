@@ -11,6 +11,7 @@
     guesses: [],
     current: '',
     answerBank: null,
+    allowedGuesses: null,
     answer: '',
     finished: false
   };
@@ -144,7 +145,7 @@
   }
 
   function press(key) {
-    if (state.finished) return;
+    if (!state.allowedGuesses || state.finished) return;
     if (key === 'BACK') {
       state.current = state.current.slice(0, -1);
       renderBoard();
@@ -165,8 +166,7 @@
       setMessage('Not enough letters');
       return;
     }
-    const allowed = state.answerBank[String(state.length)];
-    if (!allowed.includes(state.current)) {
+    if (!state.allowedGuesses[state.length].has(state.current)) {
       setMessage('Not in the game dictionary');
       return;
     }
@@ -200,7 +200,7 @@
 
   document.getElementById('length-buttons').addEventListener('click', (event) => {
     const button = event.target.closest('[data-length]');
-    if (!button) return;
+    if (!button || !state.allowedGuesses) return;
     state.length = Number(button.dataset.length);
     document.querySelectorAll('[data-length]').forEach((item) => item.classList.toggle('active', item === button));
     chooser.hidden = true;
@@ -213,13 +213,21 @@
     else press(event.key.toUpperCase());
   });
 
-  fetch('/data/answer-bank.json')
-    .then((response) => {
-      if (!response.ok) throw new Error(`Dictionary request failed with ${response.status}`);
-      return response.json();
-    })
-    .then((answerBank) => {
+  async function readWordList(path) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`Dictionary request failed with ${response.status}`);
+    return response.json();
+  }
+
+  Promise.all([
+    readWordList('/data/answer-bank.json'),
+    readWordList('/data/allowed-guesses.json')
+  ])
+    .then(([answerBank, allowedGuesses]) => {
       state.answerBank = answerBank;
+      state.allowedGuesses = Object.fromEntries(Object.entries(allowedGuesses).map(
+        ([length, words]) => [length, new Set(words)]
+      ));
       loadPuzzle();
     })
     .catch((error) => {

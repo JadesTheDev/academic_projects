@@ -16,6 +16,8 @@ Jade Powell
 
 The server uses port **3003** as required by the assignment. `node_modules` is intentionally excluded from Git and the submission ZIP.
 
+The guess dictionary uses [an-array-of-english-words](https://github.com/words/an-array-of-english-words) for five-, six-, and seven-letter guesses. Daily puzzles use the original curated answer bank.
+
 ## Assignment requirements represented
 
 - Node.js and Express application

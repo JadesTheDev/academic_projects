@@ -50,3 +50,21 @@ test('unknown routes return the themed 404 page', async (context) => {
   assert.equal(response.status, 404);
   assert.match(response.body, /Page not found/);
 });
+
+test('the guess dictionary includes the answer bank and additional words in every mode', async (context) => {
+  const server = app.listen(0);
+  context.after(() => server.close());
+  await new Promise((resolve) => server.once('listening', resolve));
+
+  const response = await request(server, '/data/allowed-guesses.json');
+  assert.equal(response.status, 200);
+  const guesses = JSON.parse(response.body);
+  const answers = require('../public/data/answer-bank.json');
+  for (const length of [5, 6, 7]) {
+    const allowed = new Set(guesses[length]);
+    assert.ok(allowed.size > answers[length].length);
+    assert.ok(answers[length].every((word) => allowed.has(word)));
+    assert.ok(!allowed.has('zzzzz'));
+  }
+  assert.ok(['nymph', 'waltz', 'album'].every((word) => guesses[5].includes(word)));
+});
